@@ -25,21 +25,23 @@
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (button.disabled) return;
-        const data = Object.fromEntries(new FormData(form));
+        const data = new FormData(form); // sin JSON: evita una consulta previa que duplica la espera
         const interest = form.elements.Asunto;
-        data.Asunto = interest.options[interest.selectedIndex].text;
-        data._subject = 'Nuevo mensaje desde spekmx.com: ' + data.Asunto;
-        data._template = 'table';
+        const subject = interest.options[interest.selectedIndex].text;
+        data.set('Asunto', subject);
+        data.set('_subject', 'Nuevo mensaje desde spekmx.com: ' + subject);
+        data.set('_template', 'table');
         button.disabled = true;
         label.textContent = 'ENVIANDO...';
-        status.hidden = true;
+        show('Enviando tu mensaje. Puede tardar unos segundos, no cierres la página.', true);
+        status.style.color = '';
         const stop = new AbortController();
-        const timer = setTimeout(() => stop.abort(), 20000);
+        const timer = setTimeout(() => stop.abort(), 75000);
         try {
             const r = await fetch(URL_ENVIO, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                body: JSON.stringify(data),
+                headers: { Accept: 'application/json' },
+                body: data,
                 signal: stop.signal
             });
             const reply = await r.json();
