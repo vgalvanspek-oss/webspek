@@ -18,18 +18,19 @@
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://web-page-spek.web.app/">
+    <meta property="og:url" content="https://spekmx.com/">
     <meta property="og:title" content="Spek | Diseño, Fabricación y Mantenimiento de Líneas de Pintura Industrial">
     <meta property="og:description" content="Especialistas en el diseño, fabricación, optimización y mantenimiento de líneas de pintura industrial electrostática y líquida. Soluciones llave en mano, refacciones y maquinados de precisión en Monterrey.">
-    <meta property="og:image" content="https://web-page-spek.web.app/assets/portada_compartido.png">
+    <meta property="og:image" content="https://spekmx.com/assets/portada_compartido.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://web-page-spek.web.app/">
+    <meta property="twitter:url" content="https://spekmx.com/">
     <meta property="twitter:title" content="Spek | Diseño, Fabricación y Mantenimiento de Líneas de Pintura Industrial">
     <meta property="twitter:description" content="Especialistas en el diseño, fabricación, optimización y mantenimiento de líneas de pintura industrial electrostática y líquida. Soluciones llave en mano, refacciones y maquinados de precisión en Monterrey.">
-    <meta property="twitter:image" content="https://web-page-spek.web.app/assets/portada_compartido.png">
+    <meta property="twitter:image" content="https://spekmx.com/assets/portada_compartido.png">
 
+    <link rel="canonical" href="https://spekmx.com/">
     <link rel="icon" type="image/png" href="assets/spek_logo_white.png">
     
     <!-- Tailwind CSS -->
@@ -186,6 +187,7 @@
         #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(3) { transition-delay: 0.2s; }
         #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(4) { transition-delay: 0.25s; }
         #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(5) { transition-delay: 0.3s; }
+        #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(6) { transition-delay: 0.35s; }
         #mobile-menu:not(.translate-x-full) .mobile-footer { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
         
         .mobile-footer {
@@ -540,11 +542,12 @@
             </a>
             
             <!-- Links (Desktop) -->
-            <div class="hidden md:flex items-center gap-10 text-xs font-medium tracking-widest text-gray-300 uppercase">
+            <div class="hidden md:flex items-center gap-3 lg:gap-6 xl:gap-10 text-xs font-medium tracking-normal lg:tracking-widest text-gray-300 uppercase">
                 <a href="#hero" class="hover:text-spek-accent transition-colors">Inicio</a>
                 <a href="#services" class="hover:text-spek-accent transition-colors">Servicios</a>
+                <a href="lineas-de-pintura.html" class="whitespace-nowrap hover:text-spek-accent transition-colors">Líneas de pintura</a>
                 <a href="#proyectos" class="hover:text-spek-accent transition-colors">Proyectos</a>
-                <a href="#" class="hover:text-spek-accent transition-colors">Recursos</a>
+                <a href="blog.html" class="hover:text-spek-accent transition-colors">Blog</a>
                 <a href="#informacion-directa" class="hover:text-spek-accent transition-colors">Contacto</a>
             </div>
 
@@ -609,10 +612,10 @@
 
                 <!-- Link 3 -->
                 <div class="mobile-link-container">
-                    <a href="#proyectos" class="mobile-link group block py-2">
+                    <a href="lineas-de-pintura.html" class="mobile-link group block py-2">
                         <div class="flex items-baseline gap-4">
                             <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">03</span>
-                            <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Proyectos</span>
+                            <span class="text-4xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Líneas de pintura</span>
                         </div>
                          <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
                     </a>
@@ -620,10 +623,10 @@
 
                 <!-- Link 4 -->
                 <div class="mobile-link-container">
-                    <a href="#" class="mobile-link group block py-2">
+                    <a href="#proyectos" class="mobile-link group block py-2">
                         <div class="flex items-baseline gap-4">
                             <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">04</span>
-                            <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Recursos</span>
+                            <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Proyectos</span>
                         </div>
                          <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
                     </a>
@@ -631,9 +634,20 @@
 
                 <!-- Link 5 -->
                 <div class="mobile-link-container">
-                    <a href="#informacion-directa" class="mobile-link group block py-2">
+                    <a href="blog.html" class="mobile-link group block py-2">
                         <div class="flex items-baseline gap-4">
                             <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">05</span>
+                            <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Blog</span>
+                        </div>
+                         <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
+                    </a>
+                </div>
+
+                <!-- Link 6 -->
+                <div class="mobile-link-container">
+                    <a href="#informacion-directa" class="mobile-link group block py-2">
+                        <div class="flex items-baseline gap-4">
+                            <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">06</span>
                             <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Contacto</span>
                         </div>
                          <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
@@ -1682,8 +1696,9 @@
         <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-10 text-xs font-medium tracking-widest uppercase">
             <a href="#hero" class="text-white hover:text-spek-accent transition-colors">Inicio</a>
             <a href="#services" class="text-white hover:text-spek-accent transition-colors">Servicios</a>
+            <a href="lineas-de-pintura.html" class="text-white hover:text-spek-accent transition-colors">Líneas de pintura</a>
             <a href="#proyectos" class="text-white hover:text-spek-accent transition-colors">Proyectos</a>
-            <a href="#" class="text-white hover:text-spek-accent transition-colors">Recursos</a>
+            <a href="blog.html" class="text-white hover:text-spek-accent transition-colors">Blog</a>
             <a href="#informacion-directa" class="text-white hover:text-spek-accent transition-colors">Contacto</a>
             <span class="text-gray-700 cursor-default select-none">Login</span>
         </div>
@@ -1698,6 +1713,18 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
             </a>
         </div>
+        <section class="max-w-3xl mx-auto mb-10 p-6 rounded-2xl border border-white/10" aria-labelledby="canales-oficiales">
+            <h2 id="canales-oficiales" class="text-white font-bold text-base mb-2">Únicos canales oficiales de Spek Industrial</h2>
+            <p class="max-w-xl mx-auto mb-5 leading-relaxed">Si te contactan desde otro número, correo o perfil a nombre de Spek, confírmalo con nosotros antes de compartir datos o hacer un pago.</p>
+            <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-white">
+                <li><a href="https://spekmx.com" class="hover:text-spek-accent transition-colors">spekmx.com</a></li>
+                <li><a href="https://wa.me/528119911723" target="_blank" rel="noopener noreferrer" class="hover:text-spek-accent transition-colors">WhatsApp 81 1991 1723</a></li>
+                <li><a href="mailto:vgalvan@spekmx.com" class="hover:text-spek-accent transition-colors">vgalvan@spekmx.com</a></li>
+                <li><a href="https://www.instagram.com/spekindustrial" target="_blank" rel="noopener noreferrer" class="hover:text-spek-accent transition-colors">Instagram @spekindustrial</a></li>
+                <li><a href="https://www.tiktok.com/@spekindustrial" target="_blank" rel="noopener noreferrer" class="hover:text-spek-accent transition-colors">TikTok @spekindustrial</a></li>
+                <li><a href="https://youtube.com/@spek-industrial" target="_blank" rel="noopener noreferrer" class="hover:text-spek-accent transition-colors">YouTube @spek-industrial</a></li>
+            </ul>
+        </section>
         <p>&copy; 2025 Spek Industries.</p>
     </footer>
 
@@ -2524,6 +2551,8 @@
         const analytics = getAnalytics(app);
     </script>
     
+    <script src="assets/js/proteger.js" defer></script>
+
     <!-- Botón Flotante de WhatsApp -->
     <a href="https://wa.me/528119911723" target="_blank" rel="noopener noreferrer" 
        class="fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.4)] transition-all duration-300 hover:bg-[#20bd5a] hover:scale-110 active:scale-95 group focus:outline-none focus:ring-4 focus:ring-[#25D366]/50"

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZKFVRTTECZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-ZKFVRTTECZ');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mantenimiento de líneas de pintura industrial | Spek</title>
+    <meta name="description" content="Señales de que tu línea de pintura necesita mantenimiento, qué revisar en cabinas, hornos y transportador, y cómo evitar paros imprevistos.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spekmx.com/blog/mantenimiento-de-lineas-de-pintura">
+    <meta property="og:title" content="Mantenimiento de líneas de pintura industrial | Spek">
+    <meta property="og:description" content="Señales de que tu línea de pintura necesita mantenimiento, qué revisar en cabinas, hornos y transportador, y cómo evitar paros imprevistos.">
+    <meta property="og:image" content="https://spekmx.com/assets/blog/mantenimiento-de-lineas-de-pintura.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://spekmx.com/blog/mantenimiento-de-lineas-de-pintura">
+    <meta property="twitter:title" content="Mantenimiento de líneas de pintura industrial | Spek">
+    <meta property="twitter:description" content="Señales de que tu línea de pintura necesita mantenimiento, qué revisar en cabinas, hornos y transportador, y cómo evitar paros imprevistos.">
+    <meta property="twitter:image" content="https://spekmx.com/assets/blog/mantenimiento-de-lineas-de-pintura.jpg">
+
+    <link rel="canonical" href="https://spekmx.com/blog/mantenimiento-de-lineas-de-pintura">
+    <link rel="icon" type="image/png" href="../assets/spek_logo_white.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enable class-based dark mode
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        spek: {
+                            black: '#0a0a0a',
+                            dark: '#121212',
+                            gray: '#1E1E1E',
+                            accent: '#FF4D00', // Industrial Orange
+                            light: '#E5E5E5',
+                            copper: '#c06e7a',
+                            offwhite: '#e6e2e8'
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'scroll': 'scroll 60s linear infinite',
+                        'scroll-reverse': 'scrollReverse 40s linear infinite',
+                    },
+                    keyframes: {
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        scrollReverse: {
+                            '0%': { transform: 'translateX(-50%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                        revealUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px) scale(0.95)', filter: 'blur(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)', filter: 'blur(0)' }
+                        },
+                        letterSlide: {
+                            '0%': { transform: 'translateY(110%)' },
+                            '100%': { transform: 'translateY(0)' }
+                        },
+                        clipReveal: {
+                            '0%': { clipPath: 'inset(0 0 100% 0)' },
+                            '100%': { clipPath: 'inset(0 0 0 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- THEME VARIABLES --- */
+        :root {
+            --bg-main: #050505;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #121212;
+            --text-main: #ffffff;
+            --text-secondary: #9ca3af; /* gray-400 */
+            --border-color: rgba(255, 255, 255, 0.1);
+            --overlay-color: rgba(0, 0, 0, 0.4);
+            --nav-bg: rgba(0,0,0,0.3);
+            --card-hover-shadow: rgba(0,0,0,0.5);
+            --mobile-menu-bg: #0a0a0a;
+        }
+
+        /* LIGHT MODE OVERRIDES */
+        .light-mode {
+            --bg-main: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-main: #111827; /* gray-900 */
+            --text-secondary: #4b5563; /* gray-600 */
+            --border-color: rgba(0, 0, 0, 0.1);
+            --overlay-color: rgba(255, 255, 255, 0.6);
+            --nav-bg: rgba(255,255,255,0.8);
+            --card-hover-shadow: rgba(0,0,0,0.1);
+            --mobile-menu-bg: #ffffff;
+        }
+
+        /* --- General Setup --- */
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            font-family: sans-serif; 
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* --- Light Mode Specific CSS Overrides --- */
+        .light-mode .text-white { color: var(--text-main) !important; }
+        .light-mode .text-gray-200 { color: #374151 !important; }
+        .light-mode .text-gray-300 { color: #4b5563 !important; }
+        .light-mode .text-gray-400 { color: var(--text-secondary) !important; }
+        .light-mode .text-spek-offwhite { color: #1f2937 !important; }
+        
+        .light-mode .bg-black { background-color: var(--bg-main) !important; }
+        .light-mode .bg-black/30 { background-color: var(--nav-bg) !important; }
+        .light-mode .bg-black/40 { background-color: var(--overlay-color) !important; }
+        .light-mode .bg-black/50 { background-color: #f3f4f6 !important; }
+        .light-mode .bg-\[\#050505\] { background-color: var(--bg-main) !important; }
+        .light-mode .bg-\[\#080808\] { background-color: var(--bg-secondary) !important; }
+        .light-mode .bg-\[\#0a0a0a\] { background-color: var(--bg-card) !important; }
+        .light-mode .bg-\[\#111\] { background-color: #f3f4f6 !important; }
+        .light-mode .bg-\[\#121212\] { background-color: var(--bg-card) !important; }
+        .light-mode .bg-spek-black { background-color: var(--bg-secondary) !important; }
+
+        .light-mode .border-white/5 { border-color: var(--border-color) !important; }
+        .light-mode .border-white/10 { border-color: var(--border-color) !important; }
+        .light-mode .border-white/20 { border-color: var(--border-color) !important; }
+        
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            background-color: var(--mobile-menu-bg);
+            transition: transform 0.3s ease-in-out, opacity 0.3s;
+        }
+
+        /* --- Modern Mobile Menu Animations --- */
+        #mobile-menu {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); /* Custom ease-out */
+        }
+        
+        .mobile-link-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        /* Trigger animations when menu is open (not translate-x-full) */
+        #mobile-menu:not(.translate-x-full) .mobile-link-container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger Delays */
+        #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(1) { transition-delay: 0.1s; }
+        #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(2) { transition-delay: 0.15s; }
+        #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(3) { transition-delay: 0.2s; }
+        #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(4) { transition-delay: 0.25s; }
+        #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(5) { transition-delay: 0.3s; }
+        #mobile-menu:not(.translate-x-full) .mobile-link-container:nth-child(6) { transition-delay: 0.35s; }
+        #mobile-menu:not(.translate-x-full) .mobile-footer { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+        
+        .mobile-footer {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        /* Specific Element Fixes */
+        .light-mode .testimonial-card {
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-color: var(--border-color);
+        }
+        .light-mode .flashlight-card {
+            background: #ffffff;
+            border-color: var(--border-color);
+        }
+        .light-mode .flashlight-inner {
+            background: #ffffff;
+            color: var(--text-main);
+        }
+        .light-mode .btn-beam {
+            background: #e5e7eb;
+            color: #111;
+        }
+        .light-mode .btn-beam::after {
+            background: #f3f4f6;
+        }
+        .light-mode .pill-cta {
+             border-color: rgba(0,0,0,0.2);
+             color: #111;
+        }
+        .light-mode .noise-overlay {
+            opacity: 0.03;
+            filter: invert(1);
+        }
+
+        /* --- Custom Hero Styles --- */
+        .noise-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .vignette {
+            background: transparent;
+        }
+
+        .text-offwhite { color: #e6e2e8; }
+        
+        .hero-title-huge {
+            font-family: 'Oswald', sans-serif;
+            line-height: 0.85;
+            letter-spacing: -0.02em;
+        }
+
+        .pill-cta {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .pill-cta:hover {
+            box-shadow: 0 0 20px rgba(255, 77, 0, 0.4);
+            border-color: #FF4D00;
+        }
+
+        /* --- Scroll Animations --- */
+        .reveal-on-scroll {
+            opacity: 0; 
+            will-change: opacity, transform, filter;
+        }
+        
+        .reveal-active {
+            animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-on-scroll { opacity: 1 !important; transform: none !important; filter: none !important; }
+        }
+
+        .stagger-1 { animation-delay: 100ms; }
+        .stagger-2 { animation-delay: 200ms; }
+        .stagger-3 { animation-delay: 300ms; }
+
+        /* --- Hero Text Animation Fixed --- */
+        .char-wrapper {
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: bottom;
+            padding-bottom: 0.1em;
+            margin-bottom: -0.1em; 
+        }
+        
+        .char-reveal {
+            display: inline-block;
+            transform: translateY(110%);
+            will-change: transform;
+        }
+
+        .hero-loaded .char-reveal {
+            animation: letterSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* --- Background Clip Animation --- */
+        .bg-columns {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-col {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.03);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            clip-path: inset(0 0 100% 0);
+        }
+        .light-mode .bg-col {
+            background: rgba(0, 0, 0, 0.03);
+            border-color: rgba(0, 0, 0, 0.05);
+        }
+        .hero-loaded .bg-col {
+            animation: clipReveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) both;
+        }
+
+        /* --- Border Beam Button --- */
+        .btn-beam {
+            position: relative;
+            background: rgba(20, 20, 20, 0.8);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .btn-beam::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: conic-gradient(transparent, transparent, transparent, #FF4D00, transparent 20%);
+            transform: translate(-50%, -50%) rotate(0deg);
+            animation: spin-slow 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .btn-beam:hover::before {
+            opacity: 1;
+        }
+        .btn-beam::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: #121212;
+            border-radius: 9999px;
+            z-index: 0;
+        }
+        .btn-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Marquee Fade Mask --- */
+        .marquee-mask {
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        /* --- Flashlight Cards (Enhanced Interaction) --- */
+        .flashlight-card {
+            background-color: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+            /* FIXED: Changed from 'all' to specific properties to prevent z-index flicker */
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.4s ease, 
+                        border-color 0.4s ease;
+            z-index: 1;
+            will-change: transform; /* Hint for browser optimization */
+            display: flex;
+        }
+        .flashlight-card:hover {
+            transform: translateY(-8px) scale(1.05); /* Significant Scale */
+            z-index: 20; /* Bring to front */
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8); /* Deep Shadow */
+            border-color: rgba(255, 77, 0, 0.4); /* Highlight Border */
+        }
+        .flashlight-card::before {
+            content: "";
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            left: 0;
+            top: 0;
+            background: radial-gradient(
+                800px circle at var(--mouse-x) var(--mouse-y), 
+                rgba(255, 255, 255, 0.06), 
+                transparent 40%
+            );
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        .light-mode .flashlight-card::before {
+             background: radial-gradient(
+                800px circle at var(--mouse-x) var(--mouse-y), 
+                rgba(0, 0, 0, 0.05), 
+                transparent 40%
+            );
+        }
+        .flashlight-card::after {
+            content: "";
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            left: 0;
+            top: 0;
+            background: radial-gradient(
+                600px circle at var(--mouse-x) var(--mouse-y), 
+                rgba(255, 77, 0, 0.4), 
+                transparent 40%
+            );
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .flashlight-card:hover::before,
+        .flashlight-card:hover::after {
+            opacity: 1;
+        }
+        /* Light mode overrides for interaction */
+        .light-mode .flashlight-card:hover {
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .flashlight-inner {
+            flex: 1;
+            padding: 2rem;
+            background: #0f0f0f;
+            border-radius: inherit;
+            z-index: 2;
+        }
+
+
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #121212, #0a0a0a);
+            border: 1px solid #222;
+        }
+
+        body.force-visible .reveal-on-scroll,
+        body.force-visible .char-reveal {
+            opacity: 1 !important;
+            transform: none !important;
+            filter: none !important;
+            animation: none !important;
+        }
+        body.force-visible .char-wrapper {
+            overflow: visible !important;
+        }
+
+        /* Keep Cinematic Hero Dark in Light Mode */
+        .light-mode #cinematic-hero .text-white,
+        .light-mode #cinematic-hero .text-spek-offwhite {
+            color: #e6e2e8 !important;
+        }
+        .light-mode #cinematic-hero .bg-black\/40 {
+            background-color: rgba(0, 0, 0, 0.4) !important;
+        }
+
+        /* --- Navbar Scroll Behavior --- */
+        .light-mode nav:not(.scrolled) .text-white {
+            color: #ffffff !important;
+        }
+        .light-mode nav:not(.scrolled) .text-gray-300 {
+            color: #d1d5db !important;
+        }
+        .light-mode nav:not(.scrolled) .border-white\/20 {
+             border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        .light-mode nav:not(.scrolled) {
+             background-image: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+        }
+
+        /* --- Active Tab Styling for Paint Gallery --- */
+        .paint-tab-btn.active-tab {
+            background-color: rgba(255, 77, 0, 0.05) !important;
+            border-color: rgba(255, 77, 0, 0.3) !important;
+        }
+        .light-mode .paint-tab-btn.active-tab {
+            background-color: rgba(255, 77, 0, 0.08) !important;
+            border-color: rgba(255, 77, 0, 0.4) !important;
+        }
+
+        /* --- Hide Scrollbar Utility --- */
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* --- Smooth Services Background Fading --- */
+        #services {
+            background: linear-gradient(to bottom, var(--bg-main) 0%, var(--bg-secondary) 15%, var(--bg-secondary) 85%, var(--bg-main) 100%) !important;
+        }
+
+        /* --- Interactive Map Styles --- */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .pulse-ring {
+            animation: pulse-ring 3s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring-large {
+            0% { transform: scale(0.4); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        .pulse-ring-large {
+            animation: pulse-ring-large 4s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -40;
+            }
+        }
+        .connection-line {
+            stroke-dasharray: 8 4;
+            animation: dash 2s linear infinite;
+        }
+        .map-node {
+            transition: transform 0.3s ease;
+        }
+    </style>
+
+    <style>
+        #main-nav.scrolled { background: var(--bg-main); border-bottom: 1px solid var(--border-color); }
+        .blog { padding: 9rem 1.5rem 6rem; max-width: 1400px; margin: 0 auto; }
+        .blog-foto { width: 100%; object-fit: cover; border-radius: 1rem; border: 1px solid var(--border-color); }
+        .blog-card { display: flex; flex-direction: column; border: 1px solid var(--border-color); border-radius: 1rem; overflow: hidden; background: var(--bg-card); transition: border-color .3s ease; }
+        .blog-card:hover, .blog-card:focus-visible { border-color: #FF4D00; }
+        .blog-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+        .articulo { max-width: 720px; margin: 0 auto; }
+        .texto { color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.75; }
+        .texto h2 { color: var(--text-main); font-size: 1.6rem; line-height: 1.25; font-weight: 800; margin: 2.75rem 0 .9rem; }
+        .texto h3 { color: var(--text-main); font-size: 1.15rem; font-weight: 800; margin: 1.75rem 0 .5rem; }
+        .texto p, .texto ul, .texto ol { margin: 0 0 1.15rem; }
+        .texto ul { list-style: disc; padding-left: 1.3rem; }
+        .texto ol { list-style: decimal; padding-left: 1.4rem; }
+        .texto li { margin-bottom: .5rem; }
+        .texto li::marker { color: #FF4D00; }
+        .texto strong { color: var(--text-main); }
+        .texto a { color: #FF4D00; text-decoration: underline; text-underline-offset: 3px; }
+        .texto .tabla { overflow-x: auto; margin: 0 0 1.5rem; }
+        .texto table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .95rem; line-height: 1.5; }
+        .texto th, .texto td { text-align: left; vertical-align: top; padding: .75rem .75rem .75rem 0; border-bottom: 1px solid var(--border-color); }
+        .texto th, .texto td:first-child { color: var(--text-main); font-weight: 700; }
+        .faq details { border-bottom: 1px solid var(--border-color); padding: 1rem 0; }
+        .faq summary { color: var(--text-main); font-weight: 700; cursor: pointer; }
+        .faq details p { margin: .75rem 0 0; }
+    </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://spekmx.com/#spek", "name": "Spek Industrial", "url": "https://spekmx.com/", "sameAs": ["https://www.instagram.com/spekindustrial", "https://www.tiktok.com/@spekindustrial", "https://youtube.com/@spek-industrial"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+52 81 1991 1723", "email": "vgalvan@spekmx.com", "availableLanguage": "es"}, "logo": {"@type": "ImageObject", "url": "https://spekmx.com/assets/spek_logo.png"}}, {"@type": "BlogPosting", "headline": "Mantenimiento de líneas de pintura: señales que no debes ignorar", "description": "Señales de que tu línea de pintura necesita mantenimiento, qué revisar en cabinas, hornos y transportador, y cómo evitar paros imprevistos.", "image": "https://spekmx.com/assets/blog/mantenimiento-de-lineas-de-pintura.jpg", "inLanguage": "es-MX", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://spekmx.com/blog/mantenimiento-de-lineas-de-pintura", "author": {"@id": "https://spekmx.com/#spek"}, "publisher": {"@id": "https://spekmx.com/#spek"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://spekmx.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://spekmx.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Mantenimiento de líneas de pintura: señales que no debes ignorar", "item": "https://spekmx.com/blog/mantenimiento-de-lineas-de-pintura"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cada cuánto se le da mantenimiento a una línea de pintura?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de las horas de uso, del tipo de pintura y del ambiente. Lo recomendable es un programa propio, basado en los manuales de tus equipos y en tu historial de fallas."}}, {"@type": "Question", "name": "¿Se puede dar mantenimiento sin detener la producción?", "acceptedAnswer": {"@type": "Answer", "text": "Algunas revisiones sí. Las que implican entrar a los equipos deben programarse con la línea detenida y asegurada."}}, {"@type": "Question", "name": "¿Spek da mantenimiento a líneas de otras marcas?", "acceptedAnswer": {"@type": "Answer", "text": "Cuéntanos qué equipo tienes y qué falla presenta, y te decimos cómo podemos apoyarte."}}]}]}</script>
+</head>
+<body class="font-sans antialiased text-spek-accent selection:text-white">
+
+    <!--Navbar -->
+    <nav id="main-nav" class="fixed w-full z-50 top-0 left-0 transition-all duration-300 bg-gradient-to-b from-black/30 to-transparent backdrop-blur-[2px]">
+        <div class="max-w-[1400px] mx-auto px-6 h-24 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="../" class="flex items-center">
+                <img src="../assets/spek_logo.png" alt="Spek Logo" class="h-8 w-auto">
+            </a>
+            
+            <!-- Links (Desktop) -->
+            <div class="hidden md:flex items-center gap-3 lg:gap-6 xl:gap-10 text-xs font-medium tracking-normal lg:tracking-widest text-gray-300 uppercase">
+                <a href="../#hero" class="hover:text-spek-accent transition-colors">Inicio</a>
+                <a href="../#services" class="hover:text-spek-accent transition-colors">Servicios</a>
+                <a href="../lineas-de-pintura.html" class="whitespace-nowrap hover:text-spek-accent transition-colors">Líneas de pintura</a>
+                <a href="../#proyectos" class="hover:text-spek-accent transition-colors">Proyectos</a>
+                <a href="../blog.html" aria-current="page" class="hover:text-spek-accent transition-colors">Blog</a>
+                <a href="../#informacion-directa" class="hover:text-spek-accent transition-colors">Contacto</a>
+            </div>
+
+            <!-- Right Side: Contact & Theme Toggle & Mobile Menu Btn -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="w-10 h-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white hover:bg-white/10 transition-all group" aria-label="Toggle Theme">
+                    <i data-lucide="sun" class="w-4 h-4 hidden group-[.light-mode_&]:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block group-[.light-mode_&]:hidden"></i>
+                </button>
+
+                <a href="../#informacion-directa" class="hidden md:block border border-white/20 px-5 py-2 text-xs font-medium tracking-widest text-white uppercase hover:bg-white/10 hover:border-white/40 transition-all">
+                    Contactar
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-white z-50 rounded-full border border-white/10 hover:bg-white/10 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- NEW Modern Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 z-50 bg-[#050505]/95 backdrop-blur-xl transform translate-x-full flex flex-col justify-between p-6 md:hidden overflow-hidden h-[100dvh]">
+            
+            <!-- Background Decorative Gradients -->
+            <div class="absolute top-0 right-0 w-[300px] h-[300px] bg-spek-accent/20 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-[200px] h-[200px] bg-spek-accent/10 rounded-full blur-[80px] pointer-events-none translate-y-1/2 -translate-x-1/2"></div>
+
+            <!-- Header inside Menu -->
+            <div class="flex justify-between items-center w-full relative z-10 pt-2">
+                <span class="text-2xl font-bold font-oswald text-white tracking-tight">MENÚ</span>
+                <button id="close-menu-btn" class="w-10 h-10 flex items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 hover:border-spek-accent hover:rotate-90 transition-all duration-300">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Links Container -->
+            <div class="flex flex-col justify-center flex-1 gap-2 relative z-10 pl-2">
+                
+                <!-- Link 1 -->
+                <div class="mobile-link-container">
+                    <a href="../#hero" class="mobile-link group block py-2">
+                        <div class="flex items-baseline gap-4">
+                            <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">01</span>
+                            <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Inicio</span>
+                        </div>
+                        <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
+                    </a>
+                </div>
+
+                <!-- Link 2 -->
+                <div class="mobile-link-container">
+                    <a href="../#services" class="mobile-link group block py-2">
+                        <div class="flex items-baseline gap-4">
+                            <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">02</span>
+                            <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Servicios</span>
+                        </div>
+                         <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
+                    </a>
+                </div>
+
+                <!-- Link 3 -->
+                <div class="mobile-link-container">
+                    <a href="../lineas-de-pintura.html" class="mobile-link group block py-2">
+                        <div class="flex items-baseline gap-4">
+                            <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">03</span>
+                            <span class="text-4xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Líneas de pintura</span>
+                        </div>
+                         <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
+                    </a>
+                </div>
+
+                <!-- Link 4 -->
+                <div class="mobile-link-container">
+                    <a href="../#proyectos" class="mobile-link group block py-2">
+                        <div class="flex items-baseline gap-4">
+                            <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">04</span>
+                            <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Proyectos</span>
+                        </div>
+                         <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
+                    </a>
+                </div>
+
+                <!-- Link 5 -->
+                <div class="mobile-link-container">
+                    <a href="../blog.html" aria-current="page" class="mobile-link group block py-2">
+                        <div class="flex items-baseline gap-4">
+                            <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">05</span>
+                            <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Blog</span>
+                        </div>
+                         <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
+                    </a>
+                </div>
+
+                <!-- Link 6 -->
+                <div class="mobile-link-container">
+                    <a href="../#informacion-directa" class="mobile-link group block py-2">
+                        <div class="flex items-baseline gap-4">
+                            <span class="text-xs font-mono text-spek-accent opacity-50 group-hover:opacity-100 transition-opacity">06</span>
+                            <span class="text-5xl font-oswald font-bold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-400 transition-all duration-300">Contacto</span>
+                        </div>
+                         <div class="h-[1px] w-0 group-hover:w-full bg-spek-accent transition-all duration-500 ease-out mt-2 opacity-50"></div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Footer inside Menu -->
+            <div class="mobile-footer relative z-10 border-t border-white/10 pt-6">
+                <div class="flex flex-col gap-4">
+                     <p class="text-gray-500 text-xs font-mono uppercase tracking-widest">Síguenos</p>
+                     <div class="flex gap-6 text-white">
+                        <a href="https://youtube.com/@spek-industrial?si=aWuGuoxtKEppkA41" class="hover:text-spek-accent transition-colors"><i data-lucide="youtube" class="w-6 h-6"></i></a>
+                        <a href="https://www.instagram.com/spekindustrial?igsh=azZiYjZqNGhlbm5q&utm_source=qr" class="hover:text-spek-accent transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                        <a href="https://www.tiktok.com/@spekindustrial?_r=1&_t=ZS-93DV6YoT2XM" class="hover:text-spek-accent transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+                     </div>
+                     <p class="text-[10px] text-gray-600 mt-2">&copy; 2025 Spek Industries.</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="blog">
+        <article class="articulo">
+            <nav class="text-gray-400 text-sm mb-8" aria-label="Ruta"><a href="../blog.html" class="hover:text-white transition-colors">Blog</a> / Mantenimiento</nav>
+            <h1 class="text-3xl md:text-5xl font-bold text-white leading-tight mb-5">Mantenimiento de líneas de pintura: señales que no debes ignorar</h1>
+            <p class="text-gray-400 text-sm mb-8">Equipo Spek, <time datetime="2026-12-28">28 de diciembre de 2026</time>. 2 min de lectura</p>
+            <img class="blog-foto mb-10" style="aspect-ratio:16/9" src="../assets/blog/mantenimiento-de-lineas-de-pintura.jpg" alt="Técnicos de Spek trabajando en un equipo industrial de extracción" width="1200" height="675" draggable="false" fetchpriority="high">
+            <div class="texto">
+<p>Una línea de pintura rara vez se detiene sin avisar. Antes de un paro suelen aparecer señales pequeñas: un acabado que cambia, un ruido nuevo o un consumo que sube. Atenderlas a tiempo cuesta mucho menos que reparar de urgencia.</p>
+<h2>Señales de que algo anda mal</h2>
+<ul>
+<li>El color o el brillo cambia entre piezas del mismo lote.</li>
+<li>Aumentan los retrabajos sin una causa clara.</li>
+<li>El transportador avanza a tirones o hace ruido.</li>
+<li>La cabina deja escapar polvo o el aire se siente débil.</li>
+<li>El horno tarda más de lo normal en estar listo.</li>
+<li>Sube el consumo de gas o energía con la misma producción.</li>
+</ul>
+<h2>Qué revisar en cada equipo</h2>
+<h3>Cabina de pintura</h3>
+<p>El estado de los filtros, la limpieza, la iluminación y el flujo de aire. Unos filtros saturados afectan el acabado y el ambiente de trabajo.</p>
+<h3>Hornos</h3>
+<p>Los quemadores, la circulación de aire y los sellos. Un diagnóstico térmico muestra si el calor se reparte bien. Los trabajos con gas debe hacerlos siempre personal calificado.</p>
+<h3>Transportador</h3>
+<p>La lubricación, la tensión y el desgaste de cadena y ganchos. Los ganchos con mucha pintura acumulada también perjudican la aplicación.</p>
+<h3>Pretratamiento</h3>
+<p>Bombas, boquillas tapadas y limpieza de tinas. Una boquilla obstruida puede dejar zonas sin limpiar.</p>
+<h2>Preventivo o correctivo</h2>
+<p>El mantenimiento correctivo responde a la falla. El preventivo la evita y se programa cuando menos afecta a tu producción. Lo ideal es llevar un registro de fallas y tener a la mano las refacciones críticas, como filtros, boquillas, mangueras y piezas de pistolas.</p>
+<h2>Cuándo conviene modernizar</h2>
+<p>Si la misma falla regresa, si ya no consigues refacciones o si la línea no alcanza tu ritmo de producción, puede ser mejor actualizar esa parte que seguir reparándola.</p>
+            <h2>Preguntas frecuentes</h2>
+            <div class="faq">
+                <details><summary>¿Cada cuánto se le da mantenimiento a una línea de pintura?</summary><p>Depende de las horas de uso, del tipo de pintura y del ambiente. Lo recomendable es un programa propio, basado en los manuales de tus equipos y en tu historial de fallas.</p></details>
+                <details><summary>¿Se puede dar mantenimiento sin detener la producción?</summary><p>Algunas revisiones sí. Las que implican entrar a los equipos deben programarse con la línea detenida y asegurada.</p></details>
+                <details><summary>¿Spek da mantenimiento a líneas de otras marcas?</summary><p>Cuéntanos qué equipo tienes y qué falla presenta, y te decimos cómo podemos apoyarte.</p></details>
+            </div>
+            </div>
+            <div class="mt-14 p-8 rounded-2xl border border-white/10 bg-[#121212] text-center">
+                <h2 class="text-2xl font-bold text-white mb-3">¿Tienes un proyecto en puerta?</h2>
+                <p class="text-gray-400 mb-6">Cuéntanos qué necesitas y te ayudamos a definir la solución.</p>
+                <a href="../#informacion-directa" class="inline-flex items-center px-8 py-3 rounded-full bg-spek-accent text-black font-bold hover:opacity-90 transition-opacity">Cotizar</a>
+            </div>
+        </article>
+        <section class="mt-20">
+            <h2 class="text-2xl font-bold text-white mb-8">Sigue leyendo</h2>
+            <div class="grid gap-6 md:grid-cols-3">
+            <a href="../blog/paileria-industrial.html" class="blog-card">
+                <img src="../assets/blog/paileria-industrial.jpg" alt="Barrera de protección metálica con el logo de Spek instalada en planta" width="1200" height="675" draggable="false" loading="lazy" decoding="async">
+                <div class="p-6">
+                    <span class="block text-spek-accent font-mono text-xs mb-3">Pailería</span>
+                    <h3 class="text-xl font-bold text-white leading-snug mb-3">Pailería industrial: qué es, qué se fabrica y cómo pedirla</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Qué es la pailería industrial, qué se puede fabricar (estructuras, tanques, ductos, tolvas y barreras) y qué datos dar para una buena cotización.</p>
+                </div>
+            </a>
+            <a href="../blog/maquinado-cnc-de-precision.html" class="blog-card">
+                <img src="../assets/blog/maquinado-cnc-de-precision.jpg" alt="Técnico de Spek revisando un equipo industrial en planta" width="1200" height="675" draggable="false" loading="lazy" decoding="async">
+                <div class="p-6">
+                    <span class="block text-spek-accent font-mono text-xs mb-3">Maquinados</span>
+                    <h3 class="text-xl font-bold text-white leading-snug mb-3">Maquinado CNC de precisión: qué es y cuándo lo necesitas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Qué es el maquinado CNC, en qué se distingue del convencional y qué información preparar para cotizar piezas y refacciones a la medida.</p>
+                </div>
+            </a>
+            <a href="../blog/refacciones-para-equipos-de-pintura.html" class="blog-card">
+                <img src="../assets/blog/refacciones-para-equipos-de-pintura.jpg" alt="Equipo de aplicación de pintura junto a una cabina industrial" width="1200" height="675" draggable="false" loading="lazy" decoding="async">
+                <div class="p-6">
+                    <span class="block text-spek-accent font-mono text-xs mb-3">Refacciones</span>
+                    <h3 class="text-xl font-bold text-white leading-snug mb-3">Refacciones para equipos de pintura: cuáles tener siempre a la mano</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Pistolas, boquillas, mangueras, filtros y ganchos: qué refacciones de pintura conviene tener en almacén y cómo evitar paros por piezas pequeñas.</p>
+                </div>
+            </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 px-6 border-t border-white/10 bg-black text-center text-gray-400 text-sm">
+        <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-10 text-xs font-medium tracking-widest uppercase">
+            <a href="../#hero" class="text-white hover:text-spek-accent transition-colors">Inicio</a>
+            <a href="../#services" class="text-white hover:text-spek-accent transition-colors">Servicios</a>
+            <a href="../lineas-de-pintura.html" class="text-white hover:text-spek-accent transition-colors">Líneas de pintura</a>
+            <a href="../#proyectos" class="text-white hover:text-spek-accent transition-colors">Proyectos</a>
+            <a href="../blog.html" aria-current="page" class="text-white hover:text-spek-accent transition-colors">Blog</a>
+            <a href="../#informacion-directa" class="text-white hover:text-spek-accent transition-colors">Contacto</a>
+            <span class="text-gray-700 cursor-default select-none">Login</span>
+        </div>
+        <div class="flex justify-center gap-6 mb-8 text-white">
+            <a href="https://youtube.com/@spek-industrial?si=aWuGuoxtKEppkA41" class="hover:text-spek-accent transition-colors group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/spekindustrial?igsh=azZiYjZqNGhlbm5q&utm_source=qr" class="hover:text-spek-accent transition-colors group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            </a>
+            <a href="https://www.tiktok.com/@spekindustrial?_r=1&_t=ZS-93DV6YoT2XM" class="hover:text-spek-accent transition-colors group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+            </a>
+        </div>
+        <section class="max-w-3xl mx-auto mb-10 p-6 rounded-2xl border border-white/10" aria-labelledby="canales-oficiales">
+            <h2 id="canales-oficiales" class="text-white font-bold text-base mb-2">Únicos canales oficiales de Spek Industrial</h2>
+            <p class="max-w-xl mx-auto mb-5 leading-relaxed">Si te contactan desde otro número, correo o perfil a nombre de Spek, confírmalo con nosotros antes de compartir datos o hacer un pago.</p>
+            <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 text-white">
+                <li><a href="https://spekmx.com" class="hover:text-spek-accent transition-colors">spekmx.com</a></li>
+                <li><a href="https://wa.me/528119911723" target="_blank" rel="noopener noreferrer" class="hover:text-spek-accent transition-colors">WhatsApp 81 1991 1723</a></li>
+                <li><a href="mailto:vgalvan@spekmx.com" class="hover:text-spek-accent transition-colors">vgalvan@spekmx.com</a></li>
+                <li><a href="https://www.instagram.com/spekindustrial" target="_blank" rel="noopener noreferrer" class="hover:text-spek-accent transition-colors">Instagram @spekindustrial</a></li>
+                <li><a href="https://www.tiktok.com/@spekindustrial" target="_blank" rel="noopener noreferrer" class="hover:text-spek-accent transition-colors">TikTok @spekindustrial</a></li>
+                <li><a href="https://youtube.com/@spek-industrial" target="_blank" rel="noopener noreferrer" class="hover:text-spek-accent transition-colors">YouTube @spek-industrial</a></li>
+            </ul>
+        </section>
+        <p>&copy; 2025 Spek Industries.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Init Icons safely
+            try {
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+            } catch (e) {
+                console.warn("Lucide icons failed to load", e);
+            }
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const body = document.body;
+            
+            // --- Navbar Scroll Logic ---
+            const nav = document.getElementById('main-nav');
+            if (nav) {
+                // Set initial state
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+                // Add scroll listener
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) {
+                        nav.classList.add('scrolled');
+                    } else {
+                        nav.classList.remove('scrolled');
+                    }
+                });
+            }
+
+            // --- Theme Toggle Logic (Persistence) ---
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                body.classList.add('light-mode');
+            }
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    body.classList.toggle('light-mode');
+                    // Save preference
+                    localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
+                    
+                    if (window.lucide) {
+                        lucide.createIcons();
+                    }
+                });
+            }
+
+            // --- Mobile Menu Logic ---
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.remove('translate-x-full');
+                });
+            }
+
+            if (closeMenuBtn && mobileMenu) {
+                closeMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.add('translate-x-full');
+                });
+            }
+
+            // Close menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('translate-x-full');
+                });
+            });
+        });
+    </script>
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.7/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.6.7/firebase-analytics.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+          apiKey: "AIzaSyCF9jxWV_iO9fg_O-We-1g2NThJsDufU-Q",
+          authDomain: "web-page-spek.firebaseapp.com",
+          projectId: "web-page-spek",
+          storageBucket: "web-page-spek.firebasestorage.app",
+          messagingSenderId: "586135379971",
+          appId: "1:586135379971:web:5d11d6cbe3fe5b6428ae36",
+          measurementId: "G-9D1HMFCSF2"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
+
+    <script src="../assets/js/proteger.js" defer></script>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/528119911723" target="_blank" rel="noopener noreferrer" 
+       class="fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.4)] transition-all duration-300 hover:bg-[#20bd5a] hover:scale-110 active:scale-95 group focus:outline-none focus:ring-4 focus:ring-[#25D366]/50"
+       aria-label="Contactar a Víctor por WhatsApp">
+        <!-- Onda de pulso animada -->
+        <span class="absolute inset-0 rounded-full bg-[#25D366] opacity-40 animate-ping group-hover:opacity-0 transition-opacity duration-300"></span>
+        <!-- Icono de WhatsApp SVG -->
+        <svg class="w-8 h-8 fill-current text-white relative z-10" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.031 2a9.967 9.967 0 0 0-8.627 14.966L2 22l5.183-1.36a9.96 9.96 0 0 0 4.848 1.258h.005a9.967 9.967 0 0 0 9.964-9.964C22 6.505 17.526 2 12.031 2zm6.757 14.15c-.276.776-1.396 1.433-2.02 1.547-.565.103-1.3.187-3.79-.824-3.182-1.293-5.228-4.542-5.388-4.757-.16-.214-1.285-1.713-1.285-3.267 0-1.554.815-2.316 1.107-2.618.293-.301.637-.378.848-.378.214 0 .43.003.617.011.196.008.463-.075.724.56.262.637.896 2.185.974 2.342.078.158.13.342.026.549-.103.207-.156.342-.312.524-.156.181-.328.404-.468.542-.156.155-.32.324-.138.637.181.312.808 1.332 1.733 2.158.196.176.362.329.493.402.836.702 1.636.786 2.158.464.301-.186.683-.699.957-1.07.276-.372.549-.311.879-.187.329.123 2.083 1.029 2.44 1.21.356.181.593.27.679.418.087.148.087.857-.189 1.633z"/>
+        </svg>
+        <!-- Tooltip -->
+        <span class="absolute right-20 bg-[#0a0a0a]/90 backdrop-blur-md text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-2xl border border-white/10 opacity-0 translate-x-4 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 whitespace-nowrap">
+            Chatea con Víctor
+        </span>
+    </a>
+</body>
+</html>
