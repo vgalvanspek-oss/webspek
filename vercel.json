@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/lineas-de-pintura-electrostatica", "destination": "/lineas-de-pintura", "permanent": true }
+    { "source": "/lineas-de-pintura-electrostatica", "destination": "/lineas-de-pintura", "permanent": true },
+    { "source": "/lineas-de-pintura-electrostatica/", "destination": "/lineas-de-pintura", "permanent": true }
   ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/public/$1" }
