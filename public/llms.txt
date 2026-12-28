@@ -1,0 +1,43 @@
+# Spek Industrial
+
+> Empresa de Monterrey, México, que diseña, fabrica, instala y da mantenimiento a líneas de pintura industrial en polvo y líquida. También ofrece refacciones, maquila de pintura, pailería y maquinados de precisión.
+
+Sede en Monterrey, Nuevo León, México, con proyectos realizados en la Ciudad de México y la región centro del país. Cada línea se diseña según la pieza, el volumen y el espacio del cliente, y se cotiza por proyecto.
+
+In English: Spek Industrial, based in Monterrey, Mexico, designs, builds, installs and maintains custom powder coating and liquid paint lines. It also supplies spare parts, contract powder coating, metal fabrication and CNC machining.
+
+## Servicios
+
+- [Líneas de pintura industrial](https://spekmx.com/lineas-de-pintura): Diseño, fabricación e instalación de líneas de pintura electrostática en polvo y líquida a la medida: pretratamiento, hornos, cabinas y transportadores aéreos.
+- [Mantenimiento y optimización de líneas de pintura](https://spekmx.com/blog/mantenimiento-de-lineas-de-pintura): Servicio preventivo y correctivo, diagnóstico térmico de hornos, calibración de quemadores, reparación de transportadores y actualización de controles.
+- [Refacciones y equipos de pintura](https://spekmx.com/blog/refacciones-para-equipos-de-pintura): Pistolas de aplicación, boquillas, mangueras, filtros para cabinas y ganchos de colgado.
+- [Maquila de pintura electrostática](https://spekmx.com/blog/maquila-de-pintura-electrostatica): Aplicación de pintura electrostática como servicio externo.
+- [Pailería industrial](https://spekmx.com/blog/paileria-industrial): Fabricación de estructuras metálicas, tanques, ductos, tolvas y soportes a la medida.
+- [Maquinados de precisión](https://spekmx.com/blog/maquinado-cnc-de-precision): Fabricación de piezas con maquinado CNC y convencional.
+
+## Guías
+
+- [¿Qué es una línea de pintura electrostática y cómo funciona?](https://spekmx.com/blog/que-es-una-linea-de-pintura-electrostatica): Qué es una línea de pintura electrostática, cómo funciona, qué equipos la forman y cuándo le conviene a tu planta tener una propia.
+- [Maquila de pintura electrostática: cuándo conviene y qué preguntar](https://spekmx.com/blog/maquila-de-pintura-electrostatica): Qué es la maquila de pintura electrostática, cuándo conviene frente a tener línea propia y qué revisar antes de enviar tus piezas metálicas.
+- [Mantenimiento de líneas de pintura: señales que no debes ignorar](https://spekmx.com/blog/mantenimiento-de-lineas-de-pintura): Señales de que tu línea de pintura necesita mantenimiento, qué revisar en cabinas, hornos y transportador, y cómo evitar paros imprevistos.
+- [Pailería industrial: qué es, qué se fabrica y cómo pedirla](https://spekmx.com/blog/paileria-industrial): Qué es la pailería industrial, qué se puede fabricar (estructuras, tanques, ductos, tolvas y barreras) y qué datos dar para una buena cotización.
+- [Maquinado CNC de precisión: qué es y cuándo lo necesitas](https://spekmx.com/blog/maquinado-cnc-de-precision): Qué es el maquinado CNC, en qué se distingue del convencional y qué información preparar para cotizar piezas y refacciones a la medida.
+- [Refacciones para equipos de pintura: cuáles tener siempre a la mano](https://spekmx.com/blog/refacciones-para-equipos-de-pintura): Pistolas, boquillas, mangueras, filtros y ganchos: qué refacciones de pintura conviene tener en almacén y cómo evitar paros por piezas pequeñas.
+- [Pintura en polvo o pintura líquida: cuál conviene para tu planta](https://spekmx.com/blog/pintura-en-polvo-o-pintura-liquida): Diferencias entre pintura en polvo y pintura líquida industrial: acabado, desperdicio, cambios de color y tipo de pieza. Aprende a elegir la adecuada.
+- [Cómo cotizar una línea de pintura: qué información preparar](https://spekmx.com/blog/como-cotizar-una-linea-de-pintura): Qué datos necesitas para cotizar una línea de pintura industrial, qué influye en el precio y qué preguntar a tu proveedor antes de decidir.
+- [Diagnóstico en planta: cómo preparar la visita y aprovecharla](https://spekmx.com/blog/diagnostico-en-planta): Para qué sirve un diagnóstico en planta, qué información reunir antes de la visita y qué esperar para tomar mejores decisiones de inversión.
+- [Las etapas de una línea de pintura industrial, explicadas](https://spekmx.com/blog/etapas-de-una-linea-de-pintura-industrial): Conoce las etapas de una línea de pintura industrial, de la carga a la descarga, y por qué cada una influye en la calidad del acabado.
+- [Defectos comunes en pintura en polvo y de dónde vienen](https://spekmx.com/blog/defectos-comunes-en-pintura-en-polvo): Piel de naranja, burbujas, mala adherencia y cambios de tono: causas comunes de los defectos en pintura en polvo y por dónde empezar a revisar.
+
+## English
+
+- [Industrial paint lines in Mexico](https://spekmx.com/en): services, process and how to request a quote
+
+## Contacto oficial
+
+- Ing. Víctor Galván S.
+- WhatsApp: +52 81 1991 1723
+- Correo: vgalvan@spekmx.com
+- Sitio: https://spekmx.com
+- Instagram y TikTok: @spekindustrial
+- YouTube: @spek-industrial

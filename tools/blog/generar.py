@@ -110,7 +110,7 @@ def enlaces(t, r):
     t = t.replace('href="blog.html"', 'href="blog.html" aria-current="page"')
     if r:
         t = t.replace('"assets/', f'"{r}assets/').replace('href="./', f'href="{r}')
-        t = re.sub(r'href="(blog|lineas-de-pintura)\.html"', rf'href="{r}\1.html"', t)
+        t = re.sub(r'href="(blog|lineas-de-pintura|en)\.html"', rf'href="{r}\1.html"', t)
     return t
 
 
@@ -141,15 +141,69 @@ def tarjeta(a, r, nivel='h2'):
 '''
 
 
-ORG = {'@type': 'Organization', '@id': SITIO + '/#spek', 'name': 'Spek Industrial', 'url': SITIO + '/',
+SERVICIOS = [
+    ('Líneas de pintura industrial', 'Diseño, fabricación e instalación de líneas de pintura electrostática en polvo y líquida a la medida: pretratamiento, hornos, cabinas y transportadores aéreos.', '/lineas-de-pintura'),
+    ('Mantenimiento y optimización de líneas de pintura', 'Servicio preventivo y correctivo, diagnóstico térmico de hornos, calibración de quemadores, reparación de transportadores y actualización de controles.', '/blog/mantenimiento-de-lineas-de-pintura'),
+    ('Refacciones y equipos de pintura', 'Pistolas de aplicación, boquillas, mangueras, filtros para cabinas y ganchos de colgado.', '/blog/refacciones-para-equipos-de-pintura'),
+    ('Maquila de pintura electrostática', 'Aplicación de pintura electrostática como servicio externo.', '/blog/maquila-de-pintura-electrostatica'),
+    ('Pailería industrial', 'Fabricación de estructuras metálicas, tanques, ductos, tolvas y soportes a la medida.', '/blog/paileria-industrial'),
+    ('Maquinados de precisión', 'Fabricación de piezas con maquinado CNC y convencional.', '/blog/maquinado-cnc-de-precision'),
+]
+ORG = {'@type': 'Organization', '@id': SITIO + '/#spek', 'name': 'Spek Industrial', 'alternateName': ['Spek', 'SPEK Industrial'], 'url': SITIO + '/',
+       'description': 'Empresa de Monterrey, México, que diseña, fabrica, instala y da mantenimiento a líneas de pintura industrial en polvo y líquida. También ofrece refacciones, maquila de pintura, pailería y maquinados de precisión.',
+       'address': {'@type': 'PostalAddress', 'addressLocality': 'Monterrey', 'addressRegion': 'Nuevo León', 'addressCountry': 'MX'},
        'sameAs': ['https://www.instagram.com/spekindustrial', 'https://www.tiktok.com/@spekindustrial', 'https://youtube.com/@spek-industrial'],
        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'telephone': '+52 81 1991 1723', 'email': 'vgalvan@spekmx.com', 'availableLanguage': 'es'},
        'logo': {'@type': 'ImageObject', 'url': SITIO + '/assets/spek_logo.png'}}
 
 
+ORG['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': 'Servicios', 'itemListElement': [
+    {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n, 'description': d, 'url': SITIO + u}} for n, d, u in SERVICIOS]}
+
+
 def migas(*pasos):
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i, 'name': n, 'item': u} for i, (n, u) in enumerate(pasos, 1)]}
+
+
+def ingles():
+    """Página en inglés: spekmx.com/en"""
+    datos, cuerpo = leer(os.path.join(RAIZ, 'tools', 'blog', 'en.html')).split('\n---\n', 1)
+    a = dict(l.split(': ', 1) for l in datos.strip().split('\n'))
+    texto, *preguntas = re.split(r'^\?\? ', cuerpo, flags=re.M)
+    faq = [tuple(p.strip().split('\n', 1)) for p in preguntas]
+    lista = ''.join(f'                <details><summary>{esc(p)}</summary><p>{esc(t)}</p></details>\n' for p, t in faq)
+    url = SITIO + '/en'
+    pagina('en.html', '', a['seo'], a['desc'], url, SITIO + '/assets/portada_compartido.png', 'website',
+           [ORG, {'@type': 'WebPage', 'name': a['seo'], 'description': a['desc'], 'url': url, 'inLanguage': 'en', 'about': {'@id': ORG['@id']}},
+            {'@type': 'FAQPage', 'inLanguage': 'en', 'mainEntity': [{'@type': 'Question', 'name': p, 'acceptedAnswer': {'@type': 'Answer', 'text': t}} for p, t in faq]}],
+           texto.strip('\n').replace('{faq}', lista) + '\n')
+    s = leer(os.path.join(PUB, 'en.html'))
+    s = s.replace('<html lang="es"', '<html lang="en"', 1).replace('href="en.html" lang="en" hreflang="en" class="text-white hover:text-spek-accent transition-colors">English<', 'href="./" lang="es" hreflang="es" class="text-white hover:text-spek-accent transition-colors">Español<')
+    s = re.sub(r'(    <link rel="canonical".*?>\n)', lambda m: m[1] + ''.join(f'    <link rel="alternate" hreflang="{l}" href="{SITIO}{u}">\n' for l, u in (('es', '/'), ('en', '/en'), ('x-default', '/'))), s, count=1)
+    for es, en in (('Inicio', 'Home'), ('Servicios', 'Services'), ('Líneas de pintura', 'Paint lines'), ('Proyectos', 'Projects'), ('Contacto', 'Contact'), ('Contactar', 'Contact us'), ('MENÚ', 'MENU'), ('Síguenos', 'Follow us'), ('Chatea con Víctor', 'Chat with Víctor'),
+                   ('Únicos canales oficiales de Spek&nbsp;', 'Spek Industrial official channels&nbsp;'),
+                   ('Si te contactan desde otro número, correo o perfil a nombre de Spek, confírmalo con nosotros antes de compartir datos o hacer un pago.', 'These are our only official channels. If someone contacts you on behalf of Spek from anywhere else, check with us before sharing information or making a payment.')):
+        s = re.sub(r'(>\s*)' + re.escape(es) + r'(\s*<)', lambda m: m[1] + en + m[2], s)
+    s = s.replace('channels&nbsp;<span class="whitespace-nowrap">Industrial ', 'channels&nbsp;<span class="whitespace-nowrap">').replace('Contactar a Víctor por WhatsApp', 'Contact Víctor on WhatsApp')
+    s = s.replace('WhatsApp 81 1991 1723', 'WhatsApp +52 81 1991 1723')
+    escribir('en.html', s)
+
+
+def para_ias(arts):
+    """Datos de la empresa en la portada y resumen en texto para asistentes de IA."""
+    ruta = os.path.join(PUB, 'index.html')
+    ld = json.dumps({'@context': 'https://schema.org', '@graph': [ORG, {'@type': 'WebSite', 'name': 'Spek Industrial', 'url': SITIO + '/', 'inLanguage': 'es-MX', 'publisher': {'@id': ORG['@id']}}]}, ensure_ascii=False).replace('</', '<\\/')
+    s = re.sub(r'(<!-- datos-empresa:inicio.*?-->).*?(<!-- datos-empresa:fin -->)', lambda m: f'{m[1]}<script type="application/ld+json">{ld}</script>{m[2]}', leer(ruta), flags=re.S)
+    escribir('index.html', s)
+    escribir('llms.txt', '# Spek Industrial\n\n> ' + ORG['description'] + '\n\n'
+             'Sede en Monterrey, Nuevo León, México, con proyectos realizados en la Ciudad de México y la región centro del país. Cada línea se diseña según la pieza, el volumen y el espacio del cliente, y se cotiza por proyecto.\n\n'
+             'In English: Spek Industrial, based in Monterrey, Mexico, designs, builds, installs and maintains custom powder coating and liquid paint lines. It also supplies spare parts, contract powder coating, metal fabrication and CNC machining.\n\n'
+             '## Servicios\n\n' + ''.join(f'- [{n}]({SITIO}{u}): {d}\n' for n, d, u in SERVICIOS) +
+             '\n## Guías\n\n' + ''.join(f"- [{a['titulo']}]({SITIO}/blog/{a['slug']}): {a['desc']}\n" for a in arts) +
+             f'\n## English\n\n- [Industrial paint lines in Mexico]({SITIO}/en): services, process and how to request a quote\n'
+             '\n## Contacto oficial\n\n- Ing. Víctor Galván S.\n- WhatsApp: +52 81 1991 1723\n- Correo: vgalvan@spekmx.com\n'
+             f'- Sitio: {SITIO}\n- Instagram y TikTok: @spekindustrial\n- YouTube: @spek-industrial\n')
 
 
 def main():
@@ -207,8 +261,11 @@ def main():
            [ORG, {'@type': 'Blog', 'name': 'Blog de Spek Industrial', 'url': SITIO + '/blog', 'inLanguage': 'es-MX', 'publisher': {'@id': ORG['@id']}},
             migas(('Inicio', SITIO + '/'), ('Blog', SITIO + '/blog'))], cont)
 
+    ingles()
+    para_ias(arts)
+
     ultima = max(a['fecha'] for a in arts)
-    urls = [('/', None), ('/lineas-de-pintura', None), ('/blog', ultima)] + [(f"/blog/{a['slug']}", a.get('actualizado', a['fecha'])) for a in arts]
+    urls = [('/', None), ('/lineas-de-pintura', None), ('/en', None), ('/blog', ultima)] + [(f"/blog/{a['slug']}", a.get('actualizado', a['fecha'])) for a in arts]
     escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITIO}{u}</loc>' + (f'<lastmod>{f}</lastmod>' if f else '') + '</url>\n' for u, f in urls) + '</urlset>\n')
     escribir('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITIO}/sitemap.xml\n')
